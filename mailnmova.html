@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaliNova | Finans ve Muhasebe</title>
+<meta name="description" content="MaliNova kurumsal muhasebe ve finans danışmanlığı web sitesi.">
+<style>
+:root {
+  --navy:#101d35;
+  --navy2:#172b4c;
+  --gold:#c9a45c;
+  --light:#f5f6f8;
+  --text:#253047;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:var(--text);background:white}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+header{
+  height:82px;background:#101d35;color:white;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 8%;position:sticky;top:0;z-index:10;
+  box-shadow:0 4px 20px #0002
+}
+.logo{font-size:27px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:27px;align-items:center}
+nav a{font-size:14px;color:#e5e9f0;transition:.3s}
+nav a:hover{color:var(--gold)}
+.navbtn,.primary{
+  background:var(--gold);color:#101d35;padding:14px 22px;
+  border:0;border-radius:5px;font-weight:bold
+}
+.menu{display:none;background:none;color:white;border:0;font-size:27px}
+.hero{
+  min-height:640px;background:
+  linear-gradient(90deg,#101d35 0%,#101d35ed 48%,#101d3580 100%),
+  url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1800") center/cover;
+  display:flex;align-items:center;padding:80px 10%;color:white
+}
+.hero-content{max-width:690px}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:3px;margin-bottom:25px}
+.hero h1{font-size:58px;line-height:1.15;margin-bottom:25px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d1d9e6;font-size:17px;line-height:1.8;max-width:570px}
+.hero-buttons{display:flex;gap:15px;margin-top:35px;flex-wrap:wrap}
+.secondary{border:1px solid #ffffff80;color:white;padding:14px 22px;border-radius:5px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:white;max-width:1000px;margin:-55px auto 0;
+  position:relative;box-shadow:0 12px 40px #10203a15;
+  border-radius:10px;padding:30px
+}
+.stat{text-align:center;border-right:1px solid #eee}
+.stat:last-child{border:0}
+.stat h2{font-size:30px;color:var(--navy)}
+.stat p{color:#788195;font-size:13px;margin-top:8px}
+section{padding:100px 9%}
+.section-title{text-align:center;max-width:700px;margin:0 auto 50px}
+.section-title small{color:#b58b3f;font-weight:bold;letter-spacing:2px}
+.section-title h2{font-size:38px;color:var(--navy);margin:15px 0}
+.section-title p{color:#778195;line-height:1.7}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.about-image{
+  min-height:420px;border-radius:10px;
+  background:linear-gradient(#101d3530,#101d3530),
+  url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000") center/cover
+}
+.about-text small{color:#b58b3f;font-weight:bold;letter-spacing:2px}
+.about-text h2{font-size:39px;color:var(--navy);margin:18px 0}
+.about-text p{color:#778195;line-height:1.9;margin-bottom:18px}
+.check{color:#b58b3f;font-weight:bold;margin:12px 0}
+.services{background:var(--light)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.card{
+  background:white;padding:32px;border-radius:9px;
+  border:1px solid #eceef2;transition:.3s
+}
+.card:hover{transform:translateY(-8px);box-shadow:0 15px 35px #10203a12}
+.card-icon{font-size:35px;margin-bottom:23px}
+.card h3{color:var(--navy);font-size:20px;margin-bottom:14px}
+.card p{color:#7b8495;line-height:1.7;font-size:14px}
+.card a{display:inline-block;color:#a77b31;margin-top:22px;font-weight:bold;font-size:14px}
+.why{background:var(--navy);color:white}
+.why .section-title h2{color:white}
+.why .section-title p{color:#c0c9d7}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-item{text-align:center;padding:25px 15px;border:1px solid #ffffff20;border-radius:8px}
+.why-item b{font-size:30px;color:var(--gold)}
+.why-item h3{margin:17px 0 10px}
+.why-item p{font-size:13px;color:#bdc8d7;line-height:1.7}
+.banner{
+  background:linear-gradient(110deg,#172b4c,#101d35);
+  color:white;text-align:center;padding:75px 20px
+}
+.banner h2{font-size:35px;margin-bottom:15px}
+.banner p{color:#c4ccda;margin-bottom:25px}
+.faq-list{max-width:800px;margin:auto}
+.faq-item{border-bottom:1px solid #e6e8ed;padding:20px 5px}
+.faq-question{width:100%;border:0;background:none;text-align:left;font-size:17px;font-weight:bold;color:var(--navy);display:flex;justify-content:space-between}
+.faq-answer{display:none;color:#778195;line-height:1.8;padding:18px 0 5px}
+.faq-item.active .faq-answer{display:block}
+.contact{background:var(--light)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+.contact-info h2{font-size:36px;color:var(--navy);margin-bottom:20px}
+.contact-info p{color:#778195;line-height:1.8;margin-bottom:25px}
+.contact-detail{margin:20px 0;font-weight:bold;color:var(--navy)}
+form{background:white;padding:30px;border-radius:9px;box-shadow:0 10px 30px #00000008}
+input,textarea{
+  width:100%;padding:15px;margin-bottom:15px;
+  border:1px solid #e2e5eb;border-radius:5px;font:inherit
+}
+textarea{height:130px;resize:vertical}
+form button{width:100%;padding:16px;background:var(--gold);border:0;border-radius:5px;font-weight:bold;color:var(--navy)}
+footer{background:#0b1629;color:#d2d8e2;padding:50px 9% 25px}
+.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p{color:#9ba8bb;line-height:1.8;margin-top:15px;font-size:14px}
+footer h3{color:white;margin-bottom:15px}
+.footer-bottom{border-top:1px solid #ffffff20;margin-top:35px;padding-top:20px;font-size:12px;color:#8794a8}
+@media(max-width:800px){
+  header{padding:0 5%}
+  nav{display:none;position:absolute;top:82px;left:0;width:100%;background:var(--navy);padding:25px;flex-direction:column}
+  nav.show{display:flex}
+  .menu{display:block}
+  .navbtn{display:none}
+  .hero{min-height:570px;padding:65px 7%}
+  .hero h1{font-size:42px}
+  .stats{margin:0 15px;grid-template-columns:1fr;padding:15px}
+  .stat{padding:15px;border-right:0;border-bottom:1px solid #eee}
+  section{padding:70px 7%}
+  .about,.contact-grid{grid-template-columns:1fr}
+  .about-image{min-height:300px}
+  .cards{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .section-title h2{font-size:30px}
+}
+@media(max-width:430px){
+  .hero h1{font-size:35px}
+  .why-grid{grid-template-columns:1fr}
+  .hero-buttons{flex-direction:column}
+  .hero-buttons a{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#anasayfa">MALİ<span>NOVA</span></a>
+  <nav id="nav">
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+    <a href="#hizmetler">Hizmetlerimiz</a>
+    <a href="#neden">Neden Biz?</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+  <a class="navbtn" href="#iletisim">Bize Ulaşın ↗</a>
+  <button class="menu" onclick="menuAc()" aria-label="Menüyü aç">☰</button>
+</header>
+
+<main>
+<div class="hero" id="anasayfa">
+  <div class="hero-content">
+    <div class="eyebrow">FİNANSAL GÜVENİN YENİ ADI</div>
+    <h1>Geleceğinizi <span>Güvenle</span> Planlayın.</h1>
+    <p>MaliNova ile finansal süreçlerinizi daha düzenli, daha anlaşılır ve daha güçlü bir geleceğe taşıyın.</p>
+    <div class="hero-buttons">
+      <a class="primary" href="#hizmetler">Hizmetlerimizi Keşfedin ↗</a>
+      <a class="secondary" href="#hakkimizda">Bizi Tanıyın</a>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><h2>360°</h2><p>Bütünsel Bakış</p></div>
+  <div class="stat"><h2>100%</h2><p>Şeffaf İletişim Hedefi</p></div>
+  <div class="stat"><h2>1</h2><p>Güçlü İş Birliği</p></div>
+</div>
+
+<section id="hakkimizda">
+  <div class="about">
+    <div class="about-image"></div>
+    <div class="about-text">
+      <small>MALİNOVA HAKKINDA</small>
+      <h2>Rakamların Ötesinde, Güvene Odaklı.</h2>
+      <p>MaliNova, muhasebe ve finans alanında düzenli, anlaşılır ve çözüm odaklı bir çalışma anlayışını temsil eden örnek bir kurumsal markadır.</p>
+      <p>Hedefimiz, işletmelerin finansal süreçlerini daha kolay takip edebilmelerine yardımcı olan profesyonel bir hizmet deneyimi sunmaktır.</p>
+      <div class="check">✓ Şeffaf çalışma anlayışı</div>
+      <div class="check">✓ Düzenli finansal takip</div>
+      <div class="check">✓ Çözüm odaklı yaklaşım</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="hizmetler">
+  <div class="section-title">
+    <small>HİZMETLERİMİZ</small>
+    <h2>İşletmeniz İçin Doğru Çözümler</h2>
+    <p>Finansal süreçlerinizi yönetmenize yardımcı olacak hizmet alanlarımızı keşfedin.</p>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">📊</div><h3>Muhasebe Yönetimi</h3><p>İşletmelerin muhasebe süreçlerinin düzenli ve anlaşılır biçimde takip edilmesine yönelik çözümler.</p><a href="#iletisim">Detaylı Bilgi ↗</a></div>
+    <div class="card"><div class="card-icon">📈</div><h3>Finansal Raporlama</h3><p>Finansal verilerin analiz edilmesi ve karar süreçlerini destekleyen raporların hazırlanması.</p><a href="#iletisim">Detaylı Bilgi ↗</a></div>
+    <div class="card"><div class="card-icon">🧾</div><h3>Vergi Danışmanlığı</h3><p>Vergi süreçleri hakkında bilgilendirme ve mevzuata uygun planlama desteği.</p><a href="#iletisim">Detaylı Bilgi ↗</a></div>
+    <div class="card"><div class="card-icon">🏢</div><h3>Şirket Danışmanlığı</h3><p>Şirket kuruluşu ve işletme süreçlerine ilişkin genel danışmanlık hizmetleri.</p><a href="#iletisim">Detaylı Bilgi ↗</a></div>
+    <div class="card"><div class="card-icon">💼</div><h3>Bordro ve Personel</h3><p>Personel ve bordro süreçlerinin düzenli yönetilmesine yönelik hizmetler.</p><a href="#iletisim">Detaylı Bilgi ↗</a></div>
+    <div class="card"><div class="card-icon">🎯</div><h3>Finansal Planlama</h3><p>İşletmelerin hedeflerine uygun bütçe ve finansal planlama süreçleri.</p><a href="#iletisim">Detaylı Bilgi ↗</a></div>
+  </div>
+</section>
+
+<section class="why" id="neden">
+  <div class="section-title">
+    <small>NEDEN MALİNOVA?</small>
+    <h2>Güven Üzerine Kurulu Bir Yaklaşım</h2>
+    <p>İş birliğimizin merkezinde güven, şeffaflık ve sürdürülebilirlik bulunur.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item"><b>01</b><h3>Güven</h3><p>Şeffaf ve sorumluluk sahibi iletişim.</p></div>
+    <div class="why-item"><b>02</b><h3>Uzmanlık</h3><p>Bilgi ve mevzuat odaklı yaklaşım.</p></div>
+    <div class="why-item"><b>03</b><h3>Çözüm</h3><p>İhtiyaçlara uygun çalışma anlayışı.</p></div>
+    <div class="why-item"><b>04</b><h3>İletişim</h3><p>Ulaşılabilir ve anlaşılır süreçler.</p></div>
+  </div>
+</section>
+
+<div class="banner">
+  <h2>Finansal Geleceğinizi Birlikte Planlayalım.</h2>
+  <p>İhtiyaçlarınızı konuşmak için bizimle iletişime geçin.</p>
+  <a class="primary" href="#iletisim">İletişime Geçin ↗</a>
+</div>
+
+<section id="sss">
+  <div class="section-title">
+    <small>MERAK EDİLENLER</small>
+    <h2>Sıkça Sorulan Sorular</h2>
+    <p>Aklınıza takılan sorulara hızlıca göz atın.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-question" onclick="sssAc(this)">Muhasebe hizmetleri neleri kapsar? <span>＋</span></button><div class="faq-answer">Muhasebe hizmetleri; kayıtların takibi, finansal raporlama ve ilgili mali süreçleri kapsayabilir. Hizmet kapsamı işletmenin ihtiyacına göre belirlenir.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="sssAc(this)">Şirket kuruluşunda destek alınabilir mi? <span>＋</span></button><div class="faq-answer">Şirket kuruluşu sürecinde gerekli işlemler ve belgeler hakkında yetkili uzmanlardan destek alınabilir.</div></div>
+    <div class="faq-item"><button class="faq-question" onclick="sssAc(this)">İlk görüşme nasıl gerçekleşir? <span>＋</span></button><div class="faq-answer">İlk görüşmede işletmenizin ihtiyaçları ve beklentileri değerlendirilir.</div></div>
+  </div>
+</section>
+
+<section class="contact" id="iletisim">
+  <div class="section-title">
+    <small>İLETİŞİM</small>
+    <h2>Bizimle Tanışın</h2>
+    <p>Mesajınızı iletin, sizinle iletişime geçelim.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Birlikte Daha Güçlü Bir Gelecek.</h2>
+      <p>MaliNova hakkında bilgi almak ve hizmetlerimizi öğrenmek için bize ulaşabilirsiniz.</p>
+      <div class="contact-detail">✉ info@malinova.example</div>
+      <div class="contact-detail">☎ +90 212 000 00 00</div>
+      <div class="contact-detail">⌖ İstanbul, Türkiye</div>
+      <p><small>Bu bilgiler taslak amaçlıdır. Gerçek şirket iletişim bilgileriyle değiştirilmelidir.</small></p>
+    </div>
+    <form onsubmit="mesajGonder(event)">
+      <input id="isim" placeholder="Adınız Soyadınız" required>
+      <input id="eposta" type="email" placeholder="E-posta adresiniz" required>
+      <input id="konu" placeholder="Konu" required>
+      <textarea id="mesaj" placeholder="Mesajınız..." required></textarea>
+      <button type="submit">Mesajı Gönder ↗</button>
+      <p id="formMesaj" style="font-size:12px;margin-top:12px"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div><a class="logo" href="#anasayfa">MALİ<span>NOVA</span></a><p>Finansal güvenin yeni adı.<br>Geleceğe güvenle bakın.</p></div>
+    <div><h3>Hızlı Bağlantılar</h3><p><a href="#hakkimizda">Hakkımızda</a></p><p><a href="#hizmetler">Hizmetlerimiz</a></p><p><a href="#iletisim">İletişim</a></p></div>
+    <div><h3>Çalışma Anlayışımız</h3><p>Güven</p><p>Şeffaflık</p><p>Profesyonellik</p></div>
+  </div>
+  <div class="footer-bottom">© 2026 MaliNova. Tasarım projesi – Tüm hakları saklıdır.</div>
+</footer>
+
+<script>
+function menuAc(){
+  document.getElementById("nav").classList.toggle("show");
+}
+document.querySelectorAll("nav a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("nav").classList.remove("show");
+  });
+});
+function sssAc(button){
+  button.parentElement.classList.toggle("active");
+  button.querySelector("span").textContent =
+    button.parentElement.classList.contains("active") ? "−" : "＋";
+}
+function mesajGonder(event){
+  event.preventDefault();
+  document.getElementById("formMesaj").textContent =
+    "Bu örnek form henüz bir e-posta sistemine bağlı değil. Gerçek gönderim için form bağlantısı kurulmalıdır.";
+}
+</script>
+</body>
+</html>
